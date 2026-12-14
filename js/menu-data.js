@@ -22,7 +22,10 @@ window.MENU = [
       { n: 17, name: "Istanbul Breakfast Plate", price: 33000 },
       { n: 18, name: "Omelet with Mushroom and Cheese", price: 15000 },
       { n: 19, name: "Omelet with Fresh Herbs and Cheese", price: 15000 },
-      { n: 20, name: "Omelet with Cheese", price: 15000 }
+      { n: 20, name: "Omelet with Cheese", price: 15000 },
+      { n: 259, name: "Extra", price: 5000, img: null },
+      { n: 260, name: "Take Away Packaging", price: 2500, img: null },
+      { n: 261, name: "Complimentary Starter", price: 0, img: null }
     ]
   },
   {
@@ -194,6 +197,108 @@ window.MENU = [
       { n: 140, name: "Kids French Fries", price: 9000, img: null },
       { n: 141, name: "Kids Burger", price: 16000 },
       { n: 142, name: "Kids Pizza", price: 18000 }
+    ]
+  },
+  {
+    id: "cold", name: "Cold Drinks", items: [
+      { n: 173, name: "Small Water Bottle", price: 2000, note: "50cl" },
+      { n: 174, name: "Big Water Bottle", price: 3000, note: "150cl" },
+      { n: 175, name: "Ayran", price: 6000, desc: "A refreshing traditional Turkish yogurt drink, lightly salted and perfectly chilled. Smooth, creamy, and the ultimate companion to any meal." },
+      { n: 176, name: "Coke", price: 5000 },
+      { n: 177, name: "Coke Zero", price: 5000, unavailable: true },
+      { n: 178, name: "Pepsi", price: 5000 },
+      { n: 179, name: "Pepsi Light", price: 5000, unavailable: true },
+      { n: 180, name: "Fanta", price: 5000 },
+      { n: 181, name: "Sprite", price: 5000 },
+      { n: 182, name: "Red Bull", price: 10000 },
+      { n: 183, name: "Schweppes Soda", price: 5000 },
+      { n: 184, name: "Pineapple Juice", price: 14000 },
+      { n: 185, name: "Watermelon Juice", price: 14000 },
+      { n: 186, name: "Cucumber-Watermelon Juice", price: 14000 },
+      { n: 187, name: "Orange Juice", price: 14000 },
+      { n: 188, name: "Carrot Juice", price: 14000, unavailable: true },
+      { n: 189, name: "Apple Juice", price: 14000 },
+      { n: 190, name: "Vegetarian Juice", price: 17000, desc: "Cucumber, mint, apple, celery" },
+      { n: 191, name: "Atom Mix", price: 16500, desc: "Carrot, watermelon, orange, apple, pineapple mix" },
+      { n: 192, name: "Splash Smoothie", price: 16000, desc: "Apple, banana, beetroot, pineapple" },
+      { n: 193, name: "Red Mix", price: 15000, desc: "Beetroot, apple, carrot" },
+      { n: 194, name: "Pineapple Delight", price: 19500, desc: "Pineapple, coconut milk, coconut syrup, pomegranate" },
+      { n: 195, name: "Hibiscus Juice (Zobo)", price: 10000 },
+      { n: 196, name: "Lemon Mint Freeze", price: 13000, desc: "Vanilla ice cream, lemon, fresh mint leaves and ice chips" },
+      { n: 197, name: "Lemonade", price: 12500 },
+      { n: 198, name: "Strawberry Lemonade", price: 13000, desc: "Strawberry, lemon juice, Sprite and soda water" },
+      { n: 199, name: "Mint Lemonade", price: 13000 },
+      { n: 200, name: "Mojito", price: 13000, note: "Mocktail", desc: "Soda, mint leaves, sugar, lime and ice chips" },
+      { n: 201, name: "Strawberry Mojito", price: 16500, note: "Mocktail", desc: "Strawberry fruit, strawberry syrup, lemon juice, mint leaf, topped with soda water and crushed ice" },
+      { n: 202, name: "Punch", price: 12500, note: "Mocktail", desc: "Mango, orange, pineapple, soda and pomegranate syrup" },
+      { n: 203, name: "Churchill", price: 12500, note: "Mocktail", desc: "Fresh lemon juice, sparkling soda and salt. A refreshing salty Turkish classic served chilled." },
+      { n: 204, name: "Strawberry Daiquiri", price: 12500, note: "Mocktail", desc: "Strawberries and ice chips" },
+      { n: 205, name: "Pineapple Daiquiri", price: 12500, note: "Mocktail", desc: "Pineapple and ice chips" },
+      { n: 206, name: "Chapman", price: 13000, note: "Mocktail", desc: "Orange juice, blackcurrant juice, fruit, lemon and cucumber" },
+      { n: 207, name: "Strawberry Freeze", price: 13500, desc: "Strawberry ice cream, strawberries and ice chips" },
+      { n: 208, name: "Banana Freeze", price: 13500, desc: "Vanilla ice cream, banana and ice chips" },
+      { n: 209, name: "Mixed Freeze", price: 14000, desc: "Vanilla ice cream, raspberry, strawberry, banana, kiwi and ice chips" },
+      { n: 210, name: "Virgin Piña Colada", price: 13500, note: "Mocktail", desc: "Pineapple juice, coconut, fresh basil leaves and ice chips" },
+      { n: 211, name: "Strawberry Passion", price: 13500, note: "Mocktail", desc: "Cherry juice, strawberry purée, coconut milk and ice chips" },
+      { n: 212, name: "Blue Mix", price: 12500, note: "Mocktail", desc: "Soda, mint leaves, sugar, blue curaçao, lime and ice chips" },
+      { n: 213, name: "Champion", price: 13500, note: "Mocktail", desc: "Coconut, orange juice, grenadine syrup" },
+      { n: 214, name: "Milkshake", price: 13000, desc: "Chocolate, caramel, strawberry, banana, Oreo or vanilla" },
+      { n: 215, name: "Iced Americano", price: 9000, desc: "Double shot espresso and ice cubes" },
+      { n: 216, name: "Iced Latte", price: 9000, desc: "Single shot espresso, milk, milk foam and ice chips" },
+      { n: 217, name: "Iced Mocha", price: 10000, desc: "Single shot espresso, milk foam, chocolate chips and ice chips" },
+      { n: 218, name: "Frappé with Ice Cream", price: 12500, desc: "Chilled Americano, frothed milk and ice cream" },
+      { n: 219, name: "Gift (Zobo)", price: 0, img: null }
+    ]
+  },
+  {
+    id: "hot", name: "Hot Drinks", items: [
+      { n: 220, name: "Turkish Tea", price: 2500 },
+      { n: 221, name: "Turkish Coffee", price: 7000 },
+      { n: 222, name: "Stomach Soothing Herbal Tea", price: 10000, desc: "Fennel, cumin, coriander, anise, basil" },
+      { n: 223, name: "Detox Herbal Tea", price: 10000, unavailable: true, desc: "Rosemary, cinnamon, vanilla, hibiscus" },
+      { n: 224, name: "Calming Herbal Tea", price: 10000, unavailable: true, desc: "Jasmine, lemon balm, daisy, mint" },
+      { n: 225, name: "Blue Butterfly Herbal Tea", price: 10000, unavailable: true, desc: "Blue butterfly pea flower, hibiscus" },
+      { n: 226, name: "Ottoman Herbal Tea", price: 10000, desc: "Linden leaves, dried rose buds, dried mulberries, hibiscus, cinnamon bark, cardamom, cloves, fennel seeds, rosehip, lemongrass, chamomile" },
+      { n: 227, name: "Fresh Ginger Tea", price: 8000, desc: "Lemon, ginger, honey" },
+      { n: 228, name: "Green Tea", price: 8000 },
+      { n: 229, name: "Honey Milk", price: 8000 },
+      { n: 230, name: "Hot Chocolate", price: 8500 },
+      { n: 231, name: "Caramel Macchiato", price: 9000, desc: "Double shot espresso, milk, milk foam and caramel syrup" },
+      { n: 232, name: "French Press Coffee", price: 8000 },
+      { n: 233, name: "Mocha", price: 9000, desc: "Single shot espresso, chocolate syrup, milk and milk foam" },
+      { n: 234, name: "Caffè Latte", price: 9000, desc: "Double shot espresso, milk and milk foam" },
+      { n: 235, name: "Cappuccino", price: 9000, desc: "Single shot espresso, whole milk and milk foam" },
+      { n: 236, name: "Affogato", price: 10000, desc: "Double shot espresso and a scoop of ice cream" },
+      { n: 237, name: "Espresso Macchiato", price: 9000, desc: "Double shot espresso, milk and milk foam" },
+      { n: 238, name: "Caffè Americano", price: 8000 },
+      { n: 239, name: "Double Espresso", price: 6500 },
+      { n: 240, name: "Espresso", price: 5000 },
+      { n: 241, name: "Extra Shot", price: 1000, desc: "Milk or ginger", img: null }
+    ]
+  },
+  {
+    id: "wine", name: "Non-Alcoholic Wine", items: [
+      { n: 242, name: "Glass of Wine", price: 18500, note: "Non-alcoholic", desc: "Available for all wine varieties" }
+    ]
+  },
+  {
+    id: "hookah", name: "Hookah", items: [
+      { n: 243, name: "Gum & Mint", price: 10000 },
+      { n: 244, name: "Gum & Cinnamon", price: 10000 },
+      { n: 245, name: "Two Apples", price: 10000 },
+      { n: 246, name: "Blueberry & Mint", price: 10000 },
+      { n: 247, name: "Lemon & Mint", price: 10000 },
+      { n: 248, name: "Grape & Mint", price: 10000 },
+      { n: 249, name: "Cream & Mint", price: 10000 },
+      { n: 250, name: "Orange & Mint", price: 10000 },
+      { n: 251, name: "Ice Cream", price: 10000 },
+      { n: 252, name: "Biscuit", price: 10000 },
+      { n: 253, name: "Magic Love", price: 10000 },
+      { n: 254, name: "Watermelon", price: 10000 },
+      { n: 255, name: "Milk", price: 10000 },
+      { n: 256, name: "Blueberry", price: 10000 },
+      { n: 257, name: "Strawberry", price: 10000 },
+      { n: 258, name: "Extra Hookah Head", price: 5000 }
     ]
   },
   {

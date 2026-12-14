@@ -5,7 +5,7 @@
   const search = $("#search"), empty = $("#empty");
   const sheet = $("#sheet");
 
-  const naira = (v) => "₦" + v.toLocaleString("en-NG");
+  const naira = (v) => (v === 0 ? "Complimentary" : "₦" + v.toLocaleString("en-NG"));
   const pad = (n) => String(n).padStart(3, "0");
   const imgSrc = (it) => (it.img === null ? null : "images/" + (typeof it.n === "number" ? pad(it.n) : "0" + it.n) + ".jpg");
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -15,7 +15,7 @@
   menu.forEach((cat) => cat.items.forEach((it) => {
     it.key = cat.id + "-" + it.n;
     it.cat = cat;
-    it.search = fold(it.name + " " + cat.name + " " + (it.note || ""));
+    it.search = fold(it.name + " " + cat.name + " " + (it.note || "") + " " + (it.desc || ""));
     lookup.set(it.key, it);
   }));
 
@@ -39,12 +39,13 @@
   function itemHTML(it, q) {
     const meta = [
       it.spicy ? `<span class="tag">Spicy</span>` : "",
-      it.note ? `<span>${esc(it.note)}</span>` : ""
+      it.note ? `<span>${esc(it.note)}</span>` : "",
+      it.unavailable ? `<span class="tag">Unavailable</span>` : ""
     ].join("");
-    return `<button class="item" data-key="${it.key}">
+    return `<button class="item${it.unavailable ? " is-off" : ""}" data-key="${it.key}">
       <div class="thumb">${media(it)}</div>
-      <div><p class="item-name">${highlight(it.name, q)}</p>${meta ? `<div class="item-meta">${meta}</div>` : ""}</div>
-      <span class="price">${naira(it.price)}</span>
+      <div><p class="item-name">${highlight(it.name, q)}</p>${meta ? `<div class="item-meta">${meta}</div>` : ""}${it.desc ? `<p class="item-desc">${esc(it.desc)}</p>` : ""}</div>
+      <span class="price${it.price === 0 ? " free" : ""}">${naira(it.price)}</span>
     </button>`;
   }
 
@@ -118,7 +119,8 @@
     $("#sheet-media").innerHTML = media(it);
     $("#sheet-cat").textContent = it.cat.name;
     $("#sheet-name").textContent = it.name;
-    $("#sheet-note").textContent = [it.spicy && "Spicy", it.note].filter(Boolean).join(" · ");
+    $("#sheet-note").textContent = [it.spicy && "Spicy", it.note, it.unavailable && "Currently unavailable"].filter(Boolean).join(" · ");
+    $("#sheet-desc").textContent = it.desc || "";
     $("#sheet-price").textContent = naira(it.price);
     sheet.showModal();
   });
